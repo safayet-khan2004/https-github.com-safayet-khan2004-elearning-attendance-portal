@@ -6,7 +6,12 @@ from dotenv import load_dotenv
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
-DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{BASE_DIR / 'school.db'}")
+_raw_db = os.getenv("DATABASE_URL", f"sqlite:///{BASE_DIR / 'school.db'}")
+if _raw_db.startswith("postgres://"):
+    _raw_db = _raw_db.replace("postgres://", "postgresql+psycopg2://", 1)
+elif _raw_db.startswith("postgresql://") and "+psycopg" not in _raw_db:
+    _raw_db = _raw_db.replace("postgresql://", "postgresql+psycopg2://", 1)
+DATABASE_URL = _raw_db
 SECRET_KEY = os.getenv("SECRET_KEY") or secrets.token_hex(32)
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", str(60 * 12)))
