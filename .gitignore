@@ -1,0 +1,16 @@
+# Python / Backend
+backend/.venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/.env
+backend/*.db
+backend/*.db-journal
+backend/backups/
+backend/uploads/
+.pytest_cache/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+.env
+.env.local

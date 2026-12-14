@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic
+pyjwt
+bcrypt
+python-multipart
+python-dotenv
+openpyxl
+reportlab
